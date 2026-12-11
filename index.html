@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>金陵漫游 · 南京四条线</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --paper:#F3F0E6; --card:#FFFDF7; --ink:#232A22; --body:#46503F;
+    --soft:#6F7A66; --muted:#8E9788; --line:#DFDCCD; --gold:#A08C63; --accent:#2E3A2E; --btn-ink:#F7F3E9;
+  }
+  body[data-theme="wutong"]{
+    --paper:#F3F0E6; --card:#FFFDF7; --ink:#232A22; --body:#46503F;
+    --soft:#6F7A66; --muted:#8E9788; --line:#DFDCCD; --gold:#A08C63; --accent:#2E3A2E; --btn-ink:#F7F3E9;
+  }
+  body[data-theme="yanhuo"]{
+    --paper:#0F1326; --card:#181D38; --ink:#F4F1E7; --body:#CDC9DC;
+    --soft:#A2A8C6; --muted:#7B819F; --line:#2B3152; --gold:#FFC94A; --accent:#E23A44; --btn-ink:#1A1230;
+  }
+  body[data-theme="shanshui"]{
+    --paper:#F5F8F6; --card:#FFFFFF; --ink:#2A3A36; --body:#4A5D57;
+    --soft:#6E847E; --muted:#9BAFAA; --line:#DCE7E3; --gold:#6E9A94; --accent:#7FB3AC; --btn-ink:#1F3330;
+  }
+  body[data-theme="wenyi"]{
+    --paper:#E9DCC5; --card:#F7EFDE; --ink:#382F24; --body:#4E4132;
+    --soft:#6E5F49; --muted:#8E7E66; --line:#D6C6A8; --gold:#8C6A3F; --accent:#A98E63; --btn-ink:#2A2116;
+  }
+  body{
+    background:#DCD6C9;font-family:"Songti SC","STSong","SimSun",serif;color:var(--ink);
+    display:flex;justify-content:center;align-items:flex-start;min-height:100vh;
+  }
+  .app{
+    width:100%;max-width:390px;min-height:100vh;background:var(--paper);position:relative;
+    display:flex;flex-direction:column;transition:background .35s ease;
+  }
+  .scroll{flex:1;overflow-y:auto;padding-bottom:78px}
+  .topbar{padding:22px 26px 0;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.3em;color:var(--muted)}
+  h1{font-size:50px;letter-spacing:.14em;font-weight:400}
+  h2{font-size:25px;font-weight:400;letter-spacing:.12em}
+  .en{font-family:Georgia,serif;font-size:9.5px;letter-spacing:.34em;color:var(--gold)}
+  .hero{padding:22px 26px 0}
+  .hero p{font-size:12.5px;line-height:2;color:var(--body);margin-top:16px;letter-spacing:.05em}
+  .list{padding:20px 26px 0;display:flex;flex-direction:column;gap:10px}
+  .card{display:flex;align-items:center;gap:13px;padding:13px 14px;background:var(--card);
+        border:1px solid var(--line);text-decoration:none;color:inherit}
+  .card .n{font-family:Georgia,serif;font-size:12px;color:var(--gold);width:20px}
+  .card .t{flex:1}
+  .card .t b{font-size:16px;font-weight:400;letter-spacing:.1em}
+  .card .t span{display:block;font-size:10px;color:var(--soft);margin-top:3px;letter-spacing:.06em}
+  .card .bar{width:5px;height:34px}
+  .note{margin:20px 26px 0;font-size:11px;line-height:1.95;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+  .nav{padding:20px 24px 0;display:flex;align-items:center;gap:12px;font-size:11px;color:var(--muted);letter-spacing:.16em}
+  .back{width:22px;height:22px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;flex:none}
+  .cover{margin:14px 24px 0;height:190px;background-size:cover;background-position:center;position:relative}
+  .cover .tag{position:absolute;left:0;bottom:0;color:#F3EEDF;font-size:11px;letter-spacing:.22em;padding:7px 13px}
+  .body{padding:18px 24px 0}
+  .route{margin-top:16px}
+  .stop{display:flex;gap:13px;padding-bottom:16px;position:relative;text-decoration:none;color:inherit}
+  .stop:before{content:"";position:absolute;left:5px;top:14px;bottom:0;width:1px;background:var(--line)}
+  .stop:last-child:before{display:none}
+  .dot{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:none}
+  .stop b{font-size:14px;font-weight:400;letter-spacing:.1em}
+  .stop span{display:block;font-size:10.5px;line-height:1.8;color:var(--soft);margin-top:3px}
+  .stop em{display:block;font-style:normal;font-size:9px;letter-spacing:.16em;color:var(--gold);margin-top:4px}
+  .btn{display:block;margin:10px 24px 96px;color:var(--btn-ink);text-align:center;padding:13px;font-size:12px;letter-spacing:.26em;text-decoration:none}
+  .bigimg{height:240px;background-size:cover;background-position:center;position:relative}
+  .bigimg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,25,20,0) 35%,rgba(20,25,20,.62))}
+  .bigimg .ttl{position:absolute;left:24px;bottom:16px;color:#FBF7EC;z-index:2}
+  .bigimg h3{font-size:23px;font-weight:400;letter-spacing:.12em}
+  .bigimg em{display:block;font-style:normal;font-family:Georgia,serif;font-size:9px;letter-spacing:.3em;opacity:.85;margin-top:5px}
+  .art{padding:18px 24px 0}
+  .art p{font-size:11.5px;line-height:2.05;color:var(--body);margin-bottom:10px}
+  .quote{border-left:2px solid var(--gold);padding-left:12px;font-size:11px;line-height:1.9;color:var(--soft);margin:12px 0}
+  .more{padding:14px 24px 0}
+  .moreh{font-size:9.5px;letter-spacing:.24em;color:var(--gold);margin-bottom:8px}
+  .mrow{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:11.5px;text-decoration:none;color:inherit}
+  .mrow em{font-style:normal;font-size:9.5px;color:var(--soft)}
+  .meta{margin-top:14px;padding:12px 24px 20px;border-top:1px solid var(--line)}
+  .meta div{display:flex;justify-content:space-between;font-size:10.5px;color:var(--soft);padding:6px 0}
+  .meta b{font-weight:400;color:var(--ink)}
+  .mapwrap{padding:16px 20px 0}
+  .mapsvg{width:100%;background:var(--card);border:1px solid var(--line)}
+  .legend{padding:14px 24px 0;display:flex;flex-direction:column;gap:9px}
+  .lg{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--body);text-decoration:none}
+  .sw{width:18px;height:3px}
+  .tabbar{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:390px;bottom:0;height:62px;
+          background:var(--paper);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;
+          font-size:9.5px;letter-spacing:.16em;color:var(--muted);transition:background .35s ease}
+  .tabbar a{text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .tabbar a.on{color:var(--ink)}
+
+  /* 电脑上看：居中 + 手机边框，不贴着左边 */
+  @media (min-width:820px){
+    body{background:#D9D3C6;padding:48px 0;align-items:center}
+    .app{min-height:auto;height:844px;max-height:calc(100vh - 96px);border-radius:26px;overflow:hidden;
+         box-shadow:0 24px 60px rgba(70,60,45,.22),0 2px 0 rgba(255,255,255,.6) inset}
+    .tabbar{position:absolute;left:0;transform:none;width:100%;border-radius:0 0 26px 26px}
+    .scroll{padding-bottom:74px}
+  }
+</style>
+</head>
+<body data-theme="wutong">
+<div class="app">
+  <div class="scroll" id="view"></div>
+  <nav class="tabbar" id="tabs"></nav>
+</div>
+
+<script>
+const IMG = {
+  wutong: "img/yiyelu.jpg",
+  yanhuo: "img/fuzimiao.jpg",
+  shanshui:"img/xuanwuhu.jpg",
+  wenyi:  "img/xianfeng.jpg"
+};
+
+const LINES = [
+  { id:"wutong", no:"01", name:"梧桐线", en:"WUTONG LINE", color:"#2E3A2E",
+    tag:"法桐成荫 · 民国公馆群", cover:IMG.wutong, km:"6.8 KM", dur:"步行约 90 分钟",
+    intro:"民国公馆区最安静的一条路。法桐把街道拱成隧道，墙是浅黄，屋顶是深灰。",
+    stops:[
+      {name:"颐和路", time:"建议停留 40 分钟", desc:"公馆区的梧桐隧道，清晨最好", tip:"下午四点以后，光从树缝里漏下来，整条街会变成金色。"},
+      {name:"北京西路", time:"建议停留 30 分钟", desc:"法桐最密的一段，适合慢走", tip:"两侧老墙配法桐，最适合竖构图。"},
+      {name:"鼓楼广场", time:"换乘 · 地铁 1 / 4 号线", desc:"转场点，可换乘地铁", tip:"广场西北角有一栋老邮局，绿顶很显眼。"},
+      {name:"中山陵", time:"建议停留 60 分钟", desc:"陵园路的梧桐长廊，秋末金黄", tip:"周一闭馆，最好上午来，人少。"}
+    ]},
+  { id:"yanhuo", no:"02", name:"烟火线", en:"NEON NIGHT", color:"#C8323C",
+    tag:"秦淮灯影 · 夫子庙夜游", cover:IMG.yanhuo, km:"2.6 KM", dur:"步行约 40 分钟",
+    intro:"从老门东走到夫子庙，再上一层画舫。夜风很轻，人很多，灯很亮。",
+    stops:[
+      {name:"老门东", time:"建议停留 40 分钟", desc:"青砖小巷，也是最好拍的一段", tip:"巷口的糖芋苗队伍最短，先去吃。"},
+      {name:"夫子庙", time:"建议停留 60 分钟", desc:"大成殿前的灯火，人最多", tip:"20:00 以后人稍散，灯反而更好看。"},
+      {name:"乌衣巷", time:"建议停留 20 分钟", desc:"一条巷子，一盏灯，一段旧事", tip:"巷子窄，适合拍纵深的灯串。"},
+      {name:"秦淮画舫", time:"约 60 元 / 人", desc:"坐船看两岸，波光里全是灯", tip:"末班船 21:30，别卡点。"}
+    ]},
+  { id:"shanshui", no:"03", name:"山水线", en:"LAKESIDE", color:"#8FB3AE",
+    tag:"湖光 · 城墙 · 山色", cover:IMG.shanshui, km:"5.2 KM", dur:"步行加爬山约 2.5 小时",
+    intro:"玄武湖三面环城，一面靠山。清晨湖面起雾，城墙在雾里。",
+    stops:[
+      {name:"鸡鸣寺", time:"建议停留 50 分钟", desc:"台城下的一红一黄，清晨人少", tip:"门票 10 元，香火另算。"},
+      {name:"台城", time:"建议停留 60 分钟", desc:"城墙上看玄武湖，一眼到对岸", tip:"城墙上风大，带件外套。"},
+      {name:"玄武湖", time:"建议停留 90 分钟", desc:"环湖步道，春樱秋叶", tip:"环湖一圈约 9 公里，走一半就够。"},
+      {name:"紫金山", time:"建议停留 120 分钟", desc:"登顶看城，下山吃素面", tip:"缆车末班 17:30，别错过。"}
+    ]},
+  { id:"wenyi", no:"04", name:"文艺线", en:"WENYI LINE", color:"#A98E63",
+    tag:"书店 · 校园 · 咖啡", cover:IMG.wenyi, km:"4.1 KM", dur:"慢逛约 3 小时",
+    intro:"一个地下车库改成的书店，一个民国老校区，一条开满小店的街。",
+    stops:[
+      {name:"先锋书店", time:"建议停留 90 分钟", desc:"十字架与整墙的书，光从天窗下", tip:"工作日下午人最少，光也最好。"},
+      {name:"南京大学", time:"建议停留 60 分钟", desc:"民国老校舍，法桐大道", tip:"进校门需要提前预约，记得带身份证。"},
+      {name:"南艺后街", time:"建议停留 90 分钟", desc:"小咖啡馆和小店，适合坐一下午", tip:"周末有市集，可以淘旧版画。"},
+      {name:"颐和路书店", time:"建议停留 40 分钟", desc:"旧书与明信片，写给未来的自己", tip:"可以寄慢递，一年后到。"}
+    ]}
+];
+
+const state = { view:"home", line:0, stop:0 };
+
+function setTheme(id){
+  document.body.dataset.theme = id || "wutong";
+}
+
+function render(){
+  const v = document.getElementById("view");
+  const t = document.getElementById("tabs");
+  if(state.view === "home"){ v.innerHTML = home(); t.innerHTML = tabs("home"); }
+  else if(state.view === "line"){ v.innerHTML = linePage(LINES[state.line]); t.innerHTML = tabs("line"); }
+  else if(state.view === "spot"){ v.innerHTML = spotPage(LINES[state.line], state.stop); t.innerHTML = tabs("line"); }
+  else if(state.view === "map"){ v.innerHTML = mapPage(); t.innerHTML = tabs("map"); }
+  else { v.innerHTML = aboutPage(); t.innerHTML = tabs("about"); }
+  v.scrollTop = 0;
+}
+
+function tabs(on){
+  return `<a class="${on==='home'?'on':''}" href="#/">首页</a>
+          <a class="${on==='map'?'on':''}" href="#/map">地图</a>
+          <a class="${on==='about'?'on':''}" href="#/about">关于</a>`;
+}
+
+function home(){
+  return `<div class="topbar"><span>NANJING</span><span>2026</span></div>
+  <div class="hero"><h1>金陵漫游</h1><div class="en">FOUR WALKS</div>
+    <p>四条线，把南京走一遍。<br>梧桐、灯影、湖山、书店，<br>每条都有一张自己的地图。</p></div>
+  <div class="list">
+    ${LINES.map(l=>`<a class="card" href="#/line/${l.id}">
+      <span class="n">${l.no}</span>
+      <span class="t"><b>${l.name}</b><span>${l.tag}</span></span>
+      <span class="bar" style="background:${l.color}"></span></a>`).join("")}
+  </div>
+  <div class="note">每条线都能单独走完，<br>也可以把 01 和 03 串成周末两天。</div>`;
+}
+
+function linePage(l){
+  return `<div class="nav"><a class="back" href="#/">‹</a><span>${l.name} / ${l.en}</span></div>
+  <div class="cover" style="background-image:url('${l.cover}')">
+    <div class="tag" style="background:${l.color}">全程 ${l.km}</div></div>
+  <div class="body"><h2>${l.name}</h2><div class="en" style="margin-top:7px">${l.en}</div>
+    <p style="font-size:12px;line-height:2;color:var(--body);margin-top:14px">${l.intro}</p>
+    <div class="route">
+      ${l.stops.map((s,i)=>`<a class="stop" href="#/spot/${l.id}/${i}">
+        <span class="dot" style="background:${l.color}"></span>
+        <span><b>${s.name}</b><span>${s.desc}</span><em>${s.time}</em></span></a>`).join("")}
+    </div></div>
+  <a class="btn" style="background:${l.color}" href="#/map">在地图中打开</a>`;
+}
+
+function spotPage(l,i){
+  const s = l.stops[i];
+  const others = l.stops.map((o,j)=>j===i?null:`<a class="mrow" href="#/spot/${l.id}/${j}">
+      <span>${String(j+1).padStart(2,"0")} ${o.name}</span><em>${o.desc}</em></a>`).join("");
+  return `<div class="bigimg" style="background-image:url('${l.cover}')">
+    <div class="ttl"><h3>${s.name}</h3><em>STOP ${String(i+1).padStart(2,"0")} · ${l.name}</em></div></div>
+  <div class="art"><p>${l.intro}</p><div class="quote">${s.tip}</div>
+    <p>${s.desc}。${s.time}，走完这一站再往前，不赶时间。</p></div>
+  <div class="more"><div class="moreh">同线路其他站</div>${others}</div>
+  <div class="meta">
+    <div><span>线路</span><b>${l.name}</b></div>
+    <div><span>全程</span><b>${l.km} · ${l.dur}</b></div>
+    <div><span>建议</span><b>${l.no==="02"?"傍晚出发":"上午出发"}</b></div></div>`;
+}
+
+function mapPage(){
+  const pts = {
+    wutong:[[70,150],[105,140],[150,132],[196,110]],
+    yanhuo:[[120,205],[140,196],[156,206],[176,214]],
+    shanshui:[[150,96],[162,88],[176,84],[196,78]],
+    wenyi:[[96,168],[120,160],[146,172],[168,166]]
+  };
+  const paths = LINES.map(l=>{
+    const p = pts[l.id].map((q,i)=>(i?"L":"M")+q[0]+" "+q[1]).join(" ");
+    return `<path d="${p}" fill="none" stroke="${l.color}" stroke-width="3" stroke-linecap="round"/>`+
+      pts[l.id].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.6" fill="var(--card)" stroke="${l.color}" stroke-width="2"/>`).join("");
+  }).join("");
+  return `<div class="topbar"><span>MAP</span><span>南京</span></div>
+  <div class="hero" style="padding-bottom:6px"><h2>四条线 · 一张图</h2>
+    <div class="en" style="margin-top:7px">NANJING · FOUR ROUTES</div></div>
+  <div class="mapwrap"><svg class="mapsvg" viewBox="0 0 260 300">
+    <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0 L0 0 0 20" fill="none" stroke="var(--line)" stroke-width="1"/></pattern></defs>
+    <rect width="260" height="300" fill="var(--card)"/>
+    <rect width="260" height="300" fill="url(#g)"/>
+    <path d="M8 236 C60 224 96 250 140 240 C186 230 214 250 252 238"
+          fill="none" stroke="var(--line)" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+    <text x="186" y="262" font-size="7" fill="var(--muted)" font-family="Georgia" letter-spacing="3">秦淮河</text>
+    <text x="24" y="40" font-size="7" fill="var(--muted)" font-family="Georgia">鼓楼 · 公馆区</text>
+    <text x="150" y="52" font-size="7" fill="var(--muted)" font-family="Georgia">玄武湖 · 紫金山</text>
+    <text x="96" y="196" font-size="7" fill="var(--muted)" font-family="Georgia">夫子庙 · 老门东</text>
+    <text x="40" y="160" font-size="7" fill="var(--muted)" font-family="Georgia">书店 · 校园</text>
+    <g opacity=".8"><circle cx="222" cy="30" r="9" fill="none" stroke="var(--line)" stroke-width="1"/>
+      <text x="218" y="34" font-size="8" fill="var(--muted)" font-family="Georgia">N</text></g>
+    ${paths}</svg></div>
+  <div class="legend">${LINES.map(l=>`<a class="lg" href="#/line/${l.id}">
+      <span class="sw" style="background:${l.color}"></span>${l.no} ${l.name}
+      <span style="margin-left:auto;font-size:9.5px;color:var(--soft)">${l.km}</span></a>`).join("")}</div>`;
+}
+
+function aboutPage(){
+  return `<div class="topbar"><span>ABOUT</span><span>2026</span></div>
+  <div class="hero"><h2>关于这本册子</h2><div class="en" style="margin-top:7px">JI LING MAN YOU</div>
+    <p>《金陵漫游》是一本南京城市漫游手册，四条线、十六个地点，<br>对应四份三折页。扫码进入的，是它们的电子版。</p></div>
+  <div class="note">设计 / 排版 / 摄影<br>2026 毕业设计作品</div>
+  <div class="note" style="border-top:none;padding-top:0">本页为设计稿，图片与文字均为示意。</div>`;
+}
+
+function route(){
+  const h = location.hash.replace(/^#\/?/,"");
+  const p = h.split("/");
+  if(!p[0]){ state.view="home"; setTheme("wutong"); }
+  else if(p[0]==="line"){ state.view="line"; state.line=Math.max(0,LINES.findIndex(l=>l.id===p[1])); setTheme(LINES[state.line].id); }
+  else if(p[0]==="spot"){ state.view="spot"; state.line=Math.max(0,LINES.findIndex(l=>l.id===p[1])); state.stop=parseInt(p[2]||"0",10); setTheme(LINES[state.line].id); }
+  else if(p[0]==="map"){ state.view="map"; setTheme("wutong"); }
+  else if(p[0]==="about"){ state.view="about"; setTheme("wutong"); }
+  else { state.view="home"; setTheme("wutong"); }
+  render();
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
